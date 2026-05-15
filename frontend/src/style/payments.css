@@ -1,0 +1,345 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fffdf4;
+}
+
+/* ===== PAGE LAYOUT ===== */
+.payment-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background-color: #1e3a2f;
+  padding: 1.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+}
+
+.sidebar h2 {
+  color: #f9e04b;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.3px;
+}
+
+.sidebar a {
+  color: #b2dfb0;
+  text-decoration: none;
+  font-size: 0.93rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar a:hover {
+  background-color: #2d5a42;
+  color: #ffffff;
+}
+
+.sidebar a.active {
+  background-color: #f9a825;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ===== MAIN CONTENT ===== */
+.payment-content {
+  flex: 1;
+  padding: 2rem 2.5rem;
+  background-color: #fffdf4;
+}
+
+.payment-content h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #1e3a2f;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== PAYMENT HEADER + TABS ===== */
+.payment-header {
+  margin-bottom: 1.5rem;
+}
+
+.payment-header h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #1e3a2f;
+  margin-bottom: 1rem;
+}
+
+.payment-tabs {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.payment-tabs a {
+  padding: 0.5rem 1.15rem;
+  background-color: #e8f5d0;
+  color: #2e5c00;
+  border: 1.5px solid #8bc34a;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.payment-tabs a:hover {
+  background-color: #c5e1a5;
+}
+
+/* NavLink active state */
+.payment-tabs a.active,
+.payment-tabs a[aria-current="page"] {
+  background-color: #f9a825;
+  color: #ffffff;
+  border-color: #f9a825;
+  font-weight: 700;
+}
+
+.payment-tabs a.active:hover,
+.payment-tabs a[aria-current="page"]:hover {
+  background-color: #e65100;
+  border-color: #e65100;
+}
+
+/* ===== ALERT BAR ===== */
+.alert-bar {
+  background-color: #fff8c5;
+  border-left: 4px solid #f9e04b;
+  color: #5a4500;
+  padding: 0.7rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  margin-bottom: 1.1rem;
+}
+
+/* ===== SEARCH / ACTION ROW ===== */
+.payment-actions {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.payment-actions input {
+  padding: 0.52rem 0.9rem;
+  border: 1.5px solid #f9e04b;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.2s;
+  min-width: 140px;
+}
+
+.payment-actions input[type="date"] {
+  color: #555555;
+}
+
+.payment-actions input:focus {
+  border-color: #f9a825;
+}
+
+/* Search button */
+.payment-actions button {
+  padding: 0.52rem 1.2rem;
+  background-color: #1e3a2f;
+  color: #f9e04b;
+  border: 1.5px solid #1e3a2f;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.payment-actions button:hover {
+  background-color: #2d5a42;
+}
+
+/* ===== REFRESH BUTTON ===== */
+.refresh-btn {
+  padding: 0.45rem 1.1rem;
+  background-color: #d4f5e2;
+  color: #1b5e3b;
+  border: 1.5px solid #66bb6a;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: background-color 0.2s;
+}
+
+.refresh-btn:hover {
+  background-color: #a5d6a7;
+}
+
+/* ===== TABLE ===== */
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(30, 58, 47, 0.08);
+}
+
+.payment-table thead {
+  background-color: #1e3a2f;
+  color: #f9e04b;
+}
+
+.payment-table thead th {
+  padding: 0.95rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.payment-table tbody tr {
+  border-bottom: 1px solid #f0fbe8;
+  transition: background-color 0.15s;
+}
+
+.payment-table tbody tr:hover {
+  background-color: #fffde7;
+}
+
+.payment-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.payment-table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: #333333;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Status badge coloring */
+.payment-table td:nth-child(7) {
+  font-weight: 700;
+}
+
+/* ===== NO DATA ===== */
+.no-data {
+  text-align: center;
+  color: #aaaaaa;
+  font-size: 0.95rem;
+  padding: 2.5rem !important;
+}
+
+/* ===== ADD PAYMENT FORM ===== */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 480px;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(30, 58, 47, 0.08);
+  border-top: 5px solid #f9a825;
+}
+
+.payment-form input {
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fafafa;
+}
+
+.payment-form input[type="date"] {
+  color: #555555;
+}
+
+.payment-form input:focus {
+  border-color: #f9a825;
+  background: #fffde7;
+}
+
+.payment-form button {
+  padding: 0.68rem 1.5rem;
+  background-color: #f9a825;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  align-self: flex-start;
+}
+
+.payment-form button:hover {
+  background-color: #e65100;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .payment-page {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    position: relative;
+    padding: 1rem;
+    gap: 0.5rem;
+  }
+
+  .sidebar h2 {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .payment-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .payment-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .payment-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payment-actions input,
+  .payment-actions button {
+    width: 100%;
+  }
+}

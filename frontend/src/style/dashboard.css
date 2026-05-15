@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fffdf4;
+}
+
+/* ===== DASHBOARD CONTAINER ===== */
+.dashboard-container {
+  min-height: 100vh;
+  padding: 2rem 2.5rem;
+  background-color: #fffdf4;
+}
+
+/* ===== HEADER ROW (Back button + Students label) ===== */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.header-row h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.back-btn {
+  padding: 0.45rem 1.1rem;
+  background-color: #e8f5d0;
+  color: #2e5c00;
+  border: 1.5px solid #8bc34a;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background-color: #c5e1a5;
+}
+
+/* ===== DASHBOARD TITLE ===== */
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1e3a2f;
+  margin-bottom: 2rem;
+}
+
+/* ===== STAT CARDS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.card {
+  border-radius: 16px;
+  padding: 1.8rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Label */
+.card p {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* Number */
+.card h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Card 1 — soft yellow (Students) */
+.card:nth-child(1) {
+  background-color: #fff8c5;
+  border: 2px solid #f9e04b;
+  color: #7a6000;
+}
+
+/* Card 2 — light orange (Employees) */
+.card:nth-child(2) {
+  background-color: #ffe8cc;
+  border: 2px solid #f9a825;
+  color: #7a3500;
+}
+
+/* Card 3 — mint green (Courses) */
+.card:nth-child(3) {
+  background-color: #d4f5e2;
+  border: 2px solid #66bb6a;
+  color: #1b5e3b;
+}
+
+/* Card 4 — lime green (Payments) */
+.card:nth-child(4) {
+  background-color: #e8f5d0;
+  border: 2px solid #8bc34a;
+  color: #2e5c00;
+}
+
+/* ===== PENDING APPROVALS BOX ===== */
+.approval-box {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 1.8rem 2rem;
+  border-left: 5px solid #f9a825;
+  box-shadow: 0 2px 12px rgba(30, 58, 47, 0.07);
+  max-width: 600px;
+}
+
+.approval-box h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e3a2f;
+  margin-bottom: 0.6rem;
+}
+
+.approval-box p {
+  font-size: 0.92rem;
+  color: #555555;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .dashboard-title {
+    font-size: 1.5rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card h2 {
+    font-size: 2rem;
+  }
+}
